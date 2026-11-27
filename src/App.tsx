@@ -1,9 +1,15 @@
 import { useState } from 'react'
+import { LocalLeaderboard, PlayerWords, TimerAndScore, WordInput } from './components/index.ts'
 
-function App() {
+const App = () => {
 
   return (
-    <p>Holaaa</p>
+    <main className="app-layout">
+      <TimerAndScore />
+      <PlayerWords />
+      <WordInput />
+      <LocalLeaderboard />
+    </main>
   )
 }
 
