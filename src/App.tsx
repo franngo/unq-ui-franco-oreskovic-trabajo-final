@@ -6,19 +6,22 @@ const App = () => {
   const [gameState, setGameState] = useState<GameState>('idle');
   const [words, setWords] = useState<string[]>([]);
   const [score, setScore] = useState<number>(0);
-  const [error, setError] = useState<string>("");
+  const [resetNotification, setResetNotification] = useState<number>(0); //Lo uso para avisar a TimerAndScore que tiene que resetear el timer a 0.
+  const [error, setError] = useState<string>('');
 
   //Si gameState === 'playing', eso significa que el timer está corriendo.
 
-  //Con esta también vamos a manejar el caso del reinicio de partida si ya terminamos una.
+  //Con esta vamos a manejar tanto el caso del inicio de la primera partida como también el caso del reinicio de partida si ya terminamos una antes.
   const handleStartGame = () => {
     setGameState('playing');
     setWords([]);
     setScore(0);
+    setResetNotification((prev) => prev + 1)
+    setError('');
     //hacer algo más...
   }
 
-  const handleSubmitWord = async (palabra) => {
+  const handleSubmitWord = async (palabra: string) => {
     setGameState('validating'); //se para el timer
     try {
       //hacer uso de la función del service, la cual se comunica con la API
@@ -26,6 +29,9 @@ const App = () => {
       //obtener el resultado
       //revisar si fue acierto o fallo (se revisa response)
       //si fue acierto, se reinicia el timer a 15, se agrega la palabra a la lista y se aumenta el score.
+      //setResetNotification((prev) => prev + 1)
+      //aumento score
+      //añado palabra a lista
       //si fue fallo, simplemente sigue corriendo el tiempo.
     } catch(error) {
       //setError
@@ -41,7 +47,7 @@ const App = () => {
 
   return (
     <main className="app-layout">
-      <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame}/>
+      <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame} resetNotification={0}/>
       <PlayerWords />
       <WordInput />
       <LocalLeaderboard />
