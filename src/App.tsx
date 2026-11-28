@@ -10,6 +10,29 @@ const App = () => {
 
   //Si gameState === 'playing', eso significa que el timer está corriendo.
 
+  //Con esta también vamos a manejar el caso del reinicio de partida si ya terminamos una.
+  const handleStartGame = () => {
+    setGameState('playing');
+    setWords([]);
+    setScore(0);
+    //hacer algo más...
+  }
+
+  const handleSubmitWord = () => {
+    setGameState('validating'); //se para el timer
+    //hacer uso de la función del service, la cual se comunica con la API
+    //obtener el resultado
+    setGameState('playing'); //se reactiva el timer
+    //revisar si fue acierto o fallo
+    //si fue acierto, se reinicia el timer a 15, se agrega la palabra a la lista y se aumenta el score.
+    //si fue fallo, simplemente sigue corriendo el tiempo.
+  }
+
+  const handleFinishGame = () => {
+    setGameState('finished');
+    //fijarse si hay que actualizar el leaderboard con el score obtenido
+  }
+
   return (
     <main className="app-layout">
       <TimerAndScore />
