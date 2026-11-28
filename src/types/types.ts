@@ -1,1 +1,1 @@
-export type GameState = 'idle' | 'playing' | 'paused' | 'finished';
+export type GameState = 'idle' | 'playing' | 'validating' | 'finished';
