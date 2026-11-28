@@ -34,7 +34,7 @@ const App = () => {
       //añado palabra a lista
       //si fue fallo, simplemente sigue corriendo el tiempo.
     } catch(error) {
-      //setError
+      setError("No se pudo validar la palabra. Intentá de nuevo.");
     } finally {
       setGameState('playing'); //se reactiva el timer
     }
@@ -47,7 +47,7 @@ const App = () => {
 
   return (
     <main className="app-layout">
-      <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame} resetNotification={0}/>
+      <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame} resetNotification={resetNotification}/>
       <PlayerWords />
       <WordInput />
       <LocalLeaderboard />
