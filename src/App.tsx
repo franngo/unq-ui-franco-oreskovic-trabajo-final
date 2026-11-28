@@ -41,7 +41,7 @@ const App = () => {
 
   return (
     <main className="app-layout">
-      <TimerAndScore />
+      <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame}/>
       <PlayerWords />
       <WordInput />
       <LocalLeaderboard />
