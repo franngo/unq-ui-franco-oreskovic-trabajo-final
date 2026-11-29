@@ -7,5 +7,3 @@ export const wordSchema = z.object({
     .min(1, 'Ingresá al menos una letra')
     .regex(/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+$/, 'Solo se permiten letras'),
 });
-
-export type WordFormValues = z.infer<typeof wordSchema>;
