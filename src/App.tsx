@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { LocalLeaderboard, PlayerWords, TimerAndScore, WordInput } from './components/index.ts'
 import type { GameState } from './types/types.ts';
+import { validateWord } from './services/validation.service.ts'
+import type { ValidateWordResponse } from './services/validation.service.ts';
 
 const App = () => {
   const [gameState, setGameState] = useState<GameState>('idle');
@@ -25,9 +27,9 @@ const App = () => {
   const handleSubmitWord = async (palabra: string) => {
     setGameState('validating'); //se para el timer
     try {
-      //hacer uso de la función del service, la cual se comunica con la API
-      //response = await validateWord(palabra);
-      //obtener el resultado
+      //Hacemos uso de la función del service, la cual se comunica con la API
+      const response = await validateWord(palabra);
+      
       //revisar si fue acierto o fallo (se revisa response)
       //si fue acierto, se reinicia el timer a 15, se agrega la palabra a la lista y se aumenta el score.
       //setResetNotification((prev) => prev + 1)
