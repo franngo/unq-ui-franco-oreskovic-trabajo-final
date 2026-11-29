@@ -22,7 +22,7 @@ const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
         }
 
         setSchemaError('');
-        await onSubmitWord(result.data.word); //revisar si result.data.word contiene la response que busco
+        await onSubmitWord(result.data.word);
         setWordInput('');
     }
 
@@ -31,7 +31,7 @@ const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
     return (
     <form onSubmit={handleSubmit} className="word-form">
         <div className="word-input">
-            <input
+            <input disabled={!canSubmit}
                 type="text"
                 placeholder="Escribí una palabra"
                 value={wordInput}
@@ -41,7 +41,7 @@ const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
         </div>
 
         {/*Este capaz lo podría cambiar por uno de los del tp2 que ya hicimos*/}
-        <button type="submit">
+        <button type="submit" disabled={!canSubmit}>
             Enviar
         </button>
     </form>

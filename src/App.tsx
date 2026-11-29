@@ -21,6 +21,7 @@ const App = () => {
     //hacer algo más...
   }
 
+  //La palabra recibida es la palabra enviada por el usuario que pasó la validación de zod
   const handleSubmitWord = async (palabra: string) => {
     setGameState('validating'); //se para el timer
     try {
