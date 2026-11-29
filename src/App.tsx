@@ -74,8 +74,6 @@ const App = () => {
     //fijarse si hay que actualizar el leaderboard con el score obtenido
   }
 
-  if (error) return <p>Error: {error}</p>;
-
   return (
     <main className="app-layout">
       <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame} resetNotification={resetNotification}/>
@@ -83,6 +81,8 @@ const App = () => {
       <PlayerWords words={words}/>
 
       <WordInput onSubmitWord={handleSubmitWord} canSubmit={gameState==='playing'}/>
+
+      {error && <p className="game-error" role="alert">Error: {error}</p>}
 
       {gameState === 'idle' && (
         <button type="button" onClick={handleStartGame}>
@@ -105,7 +105,7 @@ const App = () => {
           Jugar de nuevo
         </button>
       )}
-      
+
       <LocalLeaderboard />
     </main>
   )
