@@ -30,12 +30,35 @@ const App = () => {
       //Hacemos uso de la función del service, la cual se comunica con la API
       const response = await validateWord(palabra);
       
-      //revisar si fue acierto o fallo (se revisa response)
-      //si fue acierto, se reinicia el timer a 15, se agrega la palabra a la lista y se aumenta el score.
-      //setResetNotification((prev) => prev + 1)
-      //aumento score
+      //Revisamos si fue acierto o fallo.
+
+      if (!response.exists) {
+        setError('La palabra no existe.');
+        return;
+      }
+
+      if (words.includes(palabra)) {
+        setError('La palabra ya fue utilizada.');
+        return;
+      }
+
+      if (words.length > 0) {
+        const lastWord = words[words.length - 1];
+        const expectedFirstLetter = lastWord.slice(-1);
+
+        if (!palabra.startsWith(expectedFirstLetter)) {
+          setError(`La palabra debe empezar con "${expectedFirstLetter.toUpperCase()}".`);
+          return;
+        }
+      }
+
+      //Si fue fallo, simplemente sigue corriendo el tiempo.
+
+      //Caso acierto:
+      setResetNotification((prev) => prev + 1)
+      setScore((prev) => prev + palabra.length);
       //añado palabra a lista
-      //si fue fallo, simplemente sigue corriendo el tiempo.
+      setWords((prev) => [...prev, palabra]);
     } catch(error) {
       setError("Error de conexión con el servidor.");
     } finally {
