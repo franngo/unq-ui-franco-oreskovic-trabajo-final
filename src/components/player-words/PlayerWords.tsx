@@ -12,7 +12,7 @@ const PlayerWords = ({ words } : WordInputProps) => {
     return (
         <section className="player-words">
             {visibleWords.length === 0 ? (
-                <p className="player-words__empty">Sin palabras todavía.</p>
+                <p className="player-words__empty">¡Ingresá tu primera palabra!</p>
             ) : (
                 <>
                 <ul className="player-words__list">
@@ -20,7 +20,7 @@ const PlayerWords = ({ words } : WordInputProps) => {
                     const isLast = index === visibleWords.length - 1;
                     return (
                         <li
-                        key={`${word}-${words.length - visibleWords.length + index}`}
+                        key={`${word}`}
                         className={isLast ? "player-words__item--latest" : "player-words__item"}
                         >
                         {word}

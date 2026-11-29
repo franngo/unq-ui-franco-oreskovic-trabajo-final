@@ -79,8 +79,33 @@ const App = () => {
   return (
     <main className="app-layout">
       <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame} resetNotification={resetNotification}/>
+
       <PlayerWords words={words}/>
+
       <WordInput onSubmitWord={handleSubmitWord} canSubmit={gameState==='playing'}/>
+
+      {gameState === 'idle' && (
+        <button type="button" onClick={handleStartGame}>
+          Empezar a jugar
+        </button>
+      )}
+
+      {(gameState === 'playing' || gameState === 'validating') && (
+        <button
+          type="button"
+          onClick={handleStartGame}
+          disabled={gameState === 'validating'}
+        >
+          Reiniciar
+        </button>
+      )}
+
+      {gameState === 'finished' && (
+        <button type="button" onClick={handleStartGame}>
+          Jugar de nuevo
+        </button>
+      )}
+      
       <LocalLeaderboard />
     </main>
   )
