@@ -19,8 +19,7 @@ const App = () => {
     setWords([]);
     setScore(0);
     setResetNotification((prev) => prev + 1)
-    setError('');
-    //hacer algo más...
+    setError(''); //podría no hacerse, ya que lo hacemos con cada finalización de partida.
   }
 
   //La palabra recibida es la palabra enviada por el usuario que pasó la validación de zod
@@ -37,7 +36,10 @@ const App = () => {
         return;
       }
 
-      if (words.includes(palabra)) {
+      //Normalizamos la palabra para tenerla sin espacios al principio o final y en minúsculas, que es como van a estar todas las palabras en words.
+      const normalizedWord = palabra.trim().toLowerCase();
+
+      if (words.includes(normalizedWord)) {
         setError('La palabra ya fue utilizada.');
         return;
       }
@@ -46,7 +48,7 @@ const App = () => {
         const lastWord = words[words.length - 1];
         const expectedFirstLetter = lastWord.slice(-1);
 
-        if (!palabra.startsWith(expectedFirstLetter)) {
+        if (!normalizedWord.startsWith(expectedFirstLetter)) {
           setError(`La palabra debe empezar con "${expectedFirstLetter.toUpperCase()}".`);
           return;
         }
@@ -55,10 +57,10 @@ const App = () => {
       //Si fue fallo, simplemente sigue corriendo el tiempo.
 
       //Caso acierto:
+      setError(''); //Limpiamos un posible error del intento anterior.
       setResetNotification((prev) => prev + 1)
-      setScore((prev) => prev + palabra.length);
-      //añado palabra a lista
-      setWords((prev) => [...prev, palabra]);
+      setScore((prev) => prev + normalizedWord.length);
+      setWords((prev) => [...prev, normalizedWord]);
     } catch(error) {
       setError("Error de conexión con el servidor.");
     } finally {
@@ -68,6 +70,7 @@ const App = () => {
 
   const handleFinishGame = () => {
     setGameState('finished');
+    setError('');
     //fijarse si hay que actualizar el leaderboard con el score obtenido
   }
 
