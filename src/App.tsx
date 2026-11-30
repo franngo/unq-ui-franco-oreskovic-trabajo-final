@@ -1,22 +1,44 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { LocalLeaderboard, PlayerWords, TimerAndScore, WordInput } from './components/index.ts'
 import type { GameState } from './types/types.ts';
 import { validateWord } from './services/validation.service.ts'
 import type { ValidateWordResponse } from './services/validation.service.ts';
 import { useTimer } from './hooks/useTimer.ts';
+import { saveScoreToLeaderboard, getLeaderboard } from './services/leaderboard.service.ts'
+import type { LeaderboardEntry } from './services/leaderboard.service.ts';
 
 const App = () => {
-  const [gameState, setGameState] = useState<GameState>('idle');
+  const [gameState, setGameState] = useState<GameState>('idle'); //Si gameState === 'playing', eso significa que el timer está corriendo.
   const [words, setWords] = useState<string[]>([]);
   const [score, setScore] = useState<number>(0);
   const [error, setError] = useState<string>('');
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(() =>
+    getLeaderboard()
+  );
 
-  //Si gameState === 'playing', eso significa que el timer está corriendo.
+  const latestScoreRef = useRef<number>(0);
+  const latestWordsCountRef = useRef<number>(0);
+
+  useEffect(() => {
+    latestScoreRef.current = score;
+  }, [score]);
+
+  useEffect(() => {
+    latestWordsCountRef.current = words.length;
+  }, [words.length]);
 
   const handleFinishGame = useCallback(() => {
     setGameState('finished');
     setError('');
-    //fijarse si hay que actualizar el leaderboard con el score obtenido
+
+    //Actualización del leaderboard con el score obtenido
+    const finalScore = latestScoreRef.current;
+    const finalWordsCount = latestWordsCountRef.current;
+
+    if (finalScore > 0) {
+      const updated = saveScoreToLeaderboard(finalScore, finalWordsCount);
+      setLeaderboard(updated);
+    }
   }, []);
 
   const { timeLeft, resetTimer } = useTimer(
