@@ -21,22 +21,22 @@ export const getLeaderboard = (): LeaderboardEntry[] => {
 export const saveScoreToLeaderboard = (
   score: number,
 ): LeaderboardEntry[] => {
-  const current = getLeaderboard();
+    const current = getLeaderboard();
 
-  const newEntry: LeaderboardEntry = {
-    id: crypto.randomUUID(),
-    score,
-  };
+    const newEntry: LeaderboardEntry = {
+        id: crypto.randomUUID(),
+        score,
+    };
 
-  const updated = [...current, newEntry]
-    .sort((a, b) => b.score - a.score)
-    .slice(0, MAX_ENTRIES);
+    const updated = [...current, newEntry]
+        .sort((a, b) => b.score - a.score)
+        .slice(0, MAX_ENTRIES);
 
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-  } catch {
-    // Ignorar errores de cuota o modo privado restrictivo
-  }
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+        // Ignorar errores de cuota o modo privado restrictivo
+    }
 
-  return updated;
+    return updated;
 };
