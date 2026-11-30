@@ -17,15 +17,10 @@ const App = () => {
   );
 
   const latestScoreRef = useRef<number>(0);
-  const latestWordsCountRef = useRef<number>(0);
 
   useEffect(() => {
     latestScoreRef.current = score;
   }, [score]);
-
-  useEffect(() => {
-    latestWordsCountRef.current = words.length;
-  }, [words.length]);
 
   const handleFinishGame = useCallback(() => {
     setGameState('finished');
@@ -33,10 +28,9 @@ const App = () => {
 
     //Actualización del leaderboard con el score obtenido
     const finalScore = latestScoreRef.current;
-    const finalWordsCount = latestWordsCountRef.current;
 
     if (finalScore > 0) {
-      const updated = saveScoreToLeaderboard(finalScore, finalWordsCount);
+      const updated = saveScoreToLeaderboard(finalScore);
       setLeaderboard(updated);
     }
   }, []);
@@ -133,7 +127,7 @@ const App = () => {
         </button>
       )}
 
-      <LocalLeaderboard />
+      <LocalLeaderboard entries={leaderboard} lastScore={gameState === 'finished' ? score : undefined} />
     </main>
   )
 }

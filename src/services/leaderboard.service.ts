@@ -1,8 +1,6 @@
 export interface LeaderboardEntry {
   id: string;
   score: number;
-  wordsCount: number;
-  date: string;
 }
 
 const STORAGE_KEY = 'chained_words_top10';
@@ -22,15 +20,12 @@ export const getLeaderboard = (): LeaderboardEntry[] => {
 
 export const saveScoreToLeaderboard = (
   score: number,
-  wordsCount: number
 ): LeaderboardEntry[] => {
   const current = getLeaderboard();
 
   const newEntry: LeaderboardEntry = {
     id: crypto.randomUUID(),
     score,
-    wordsCount,
-    date: new Date().toISOString(),
   };
 
   const updated = [...current, newEntry]
