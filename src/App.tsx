@@ -98,7 +98,7 @@ const App = () => {
 
   return (
     <main className="app-layout">
-      <TimerAndScore timeLeft={timeLeft} score={score}/>
+      <TimerAndScore timeLeft={timeLeft} score={score} amountOfWords={words.length}/>
 
       <PlayerWords words={words}/>
 
