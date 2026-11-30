@@ -1,25 +1,36 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { LocalLeaderboard, PlayerWords, TimerAndScore, WordInput } from './components/index.ts'
 import type { GameState } from './types/types.ts';
 import { validateWord } from './services/validation.service.ts'
 import type { ValidateWordResponse } from './services/validation.service.ts';
+import { useTimer } from './hooks/useTimer.ts';
 
 const App = () => {
   const [gameState, setGameState] = useState<GameState>('idle');
   const [words, setWords] = useState<string[]>([]);
   const [score, setScore] = useState<number>(0);
-  const [resetNotification, setResetNotification] = useState<number>(0); //Lo uso para avisar a TimerAndScore que tiene que resetear el timer a 0.
   const [error, setError] = useState<string>('');
 
   //Si gameState === 'playing', eso significa que el timer está corriendo.
 
+  const handleFinishGame = useCallback(() => {
+    setGameState('finished');
+    setError('');
+    //fijarse si hay que actualizar el leaderboard con el score obtenido
+  }, []);
+
+  const { timeLeft, resetTimer } = useTimer(
+    gameState === 'playing',
+    handleFinishGame
+  );
+
   //Con esta vamos a manejar tanto el caso del inicio de la primera partida como también el caso del reinicio de partida si ya terminamos una antes.
   const handleStartGame = () => {
-    setGameState('playing');
+    resetTimer();
     setWords([]);
     setScore(0);
-    setResetNotification((prev) => prev + 1)
     setError(''); //podría no hacerse, ya que lo hacemos con cada finalización de partida.
+    setGameState('playing');
   }
 
   //La palabra recibida es la palabra enviada por el usuario que pasó la validación de zod
@@ -58,7 +69,7 @@ const App = () => {
 
       //Caso acierto:
       setError(''); //Limpiamos un posible error del intento anterior.
-      setResetNotification((prev) => prev + 1)
+      resetTimer();
       setScore((prev) => prev + normalizedWord.length);
       setWords((prev) => [...prev, normalizedWord]);
     } catch(error) {
@@ -68,15 +79,9 @@ const App = () => {
     }
   }
 
-  const handleFinishGame = () => {
-    setGameState('finished');
-    setError('');
-    //fijarse si hay que actualizar el leaderboard con el score obtenido
-  }
-
   return (
     <main className="app-layout">
-      <TimerAndScore isRunning={gameState==='playing'} score={score} timeIsOverFunction={handleFinishGame} resetNotification={resetNotification}/>
+      <TimerAndScore timeLeft={timeLeft} score={score}/>
 
       <PlayerWords words={words}/>
 
