@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { wordSchema } from '../../forms/word.schema'
 
 interface WordInputProps {
@@ -9,6 +9,15 @@ interface WordInputProps {
 const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
     const [wordInput, setWordInput] = useState<string>('');
     const [schemaError, setSchemaError] = useState<string>('');
+    const inputRef = useRef<HTMLInputElement | null>(null);
+    const shouldFocusRef = useRef<boolean>(false);
+
+    useEffect(() => {
+        if (canSubmit && shouldFocusRef.current) {
+            shouldFocusRef.current = false;
+            inputRef.current?.focus();
+        }
+    }, [canSubmit]);
 
     const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -22,6 +31,7 @@ const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
         }
 
         setSchemaError('');
+        shouldFocusRef.current = true;
         await onSubmitWord(result.data.word);
         setWordInput('');
     }
@@ -32,6 +42,7 @@ const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
     <form onSubmit={handleSubmit} className="word-form">
         <div className="word-input">
             <input disabled={!canSubmit}
+                ref={inputRef}
                 type="text"
                 placeholder="Escribí una palabra"
                 value={wordInput}
