@@ -15,8 +15,8 @@ const App = () => {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(() =>
     getLeaderboard()
   );
-
   const latestScoreRef = useRef<number>(0);
+  const [gameStartCount, setGameStartCount] = useState<number>(0);
 
   useEffect(() => {
     latestScoreRef.current = score;
@@ -47,6 +47,7 @@ const App = () => {
     setScore(0);
     setError(''); //podría no hacerse, ya que lo hacemos con cada finalización de partida.
     setGameState('playing');
+    setGameStartCount((prev) => prev + 1);
   }
 
   //La palabra recibida es la palabra enviada por el usuario que pasó la validación de zod
@@ -101,7 +102,7 @@ const App = () => {
 
       <PlayerWords words={words}/>
 
-      <WordInput onSubmitWord={handleSubmitWord} canSubmit={gameState==='playing'}/>
+      <WordInput onSubmitWord={handleSubmitWord} canSubmit={gameState==='playing'} focusSignal={gameStartCount}/>
 
       {error && <p className="game-error" role="alert">Error: {error}</p>}
 

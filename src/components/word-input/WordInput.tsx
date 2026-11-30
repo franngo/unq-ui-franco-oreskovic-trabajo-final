@@ -4,9 +4,10 @@ import { wordSchema } from '../../forms/word.schema'
 interface WordInputProps {
     onSubmitWord: (word: string) => Promise<void>;
     canSubmit: boolean;
+    focusSignal: number
 }
 
-const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
+const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) => {
     const [wordInput, setWordInput] = useState<string>('');
     const [schemaError, setSchemaError] = useState<string>('');
     const inputRef = useRef<HTMLInputElement | null>(null);
@@ -18,6 +19,12 @@ const WordInput = ({ onSubmitWord, canSubmit } : WordInputProps) => {
             inputRef.current?.focus();
         }
     }, [canSubmit]);
+
+    useEffect(() => {
+        if (focusSignal > 0 && canSubmit) {
+            inputRef.current?.focus();
+        }
+    }, [focusSignal, canSubmit]);
 
     const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
