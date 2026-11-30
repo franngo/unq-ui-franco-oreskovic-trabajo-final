@@ -24,3 +24,21 @@
   color: #9e1c1c;
   font-size: 0.875rem;
 }
+
+@media (min-width: 480px) {
+  .app-layout {
+    max-width: 460px;
+    padding: 20px 18px;
+    gap: 16px;
+    font-size: 1.02rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-layout {
+    max-width: 540px;
+    padding: 28px 24px;
+    gap: 20px;
+    font-size: 1.06rem;
+  }
+}
