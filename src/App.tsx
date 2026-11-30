@@ -6,6 +6,7 @@ import type { ValidateWordResponse } from './services/validation.service.ts';
 import { useTimer } from './hooks/useTimer.ts';
 import { saveScoreToLeaderboard, getLeaderboard } from './services/leaderboard.service.ts'
 import type { LeaderboardEntry } from './services/leaderboard.service.ts';
+import './App.css';
 
 const App = () => {
   const [gameState, setGameState] = useState<GameState>('idle'); //Si gameState === 'playing', eso significa que el timer está corriendo.

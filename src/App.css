@@ -1,0 +1,26 @@
+.app-layout {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 345px;
+  margin: 0 auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.app-layout *,
+.app-layout *::before,
+.app-layout *::after {
+  box-sizing: border-box;
+}
+
+.game-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: #fdecea;
+  color: #9e1c1c;
+  font-size: 0.875rem;
+}
