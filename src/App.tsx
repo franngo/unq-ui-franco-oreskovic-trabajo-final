@@ -19,6 +19,7 @@ const App = () => {
   );
   const latestScoreRef = useRef<number>(0);
   const [gameStartCount, setGameStartCount] = useState<number>(0);
+  const [lastSavedEntryId, setLastSavedEntryId] = useState<string | null>(null);
 
   useEffect(() => {
     latestScoreRef.current = score;
@@ -34,7 +35,18 @@ const App = () => {
     if (finalScore > 0) {
       const updated = saveScoreToLeaderboard(finalScore);
       setLeaderboard(updated);
+
+      const lastScoreEntry =
+      updated.find((entry) => entry.score === finalScore) ?? null;
+      setLastSavedEntryId(lastScoreEntry ? lastScoreEntry.id : null);
+    } else {
+      setLastSavedEntryId(null);
     }
+
+    // Buscamos la entrada que coincide con finalScore para destacar esa fila específica
+    // (si tu servicio devuelve el id nuevo o si es la última agregada con ese score)
+
+
   }, []);
 
   const { timeLeft, resetTimer } = useTimer(
@@ -48,6 +60,7 @@ const App = () => {
     setWords([]);
     setScore(0);
     setError(''); //podría no hacerse, ya que lo hacemos con cada finalización de partida.
+    setLastSavedEntryId(null);
     setGameState('playing');
     setGameStartCount((prev) => prev + 1);
   }
@@ -147,7 +160,7 @@ const App = () => {
         </Button>
       )}
 
-      <LocalLeaderboard entries={leaderboard} lastScore={gameState === 'finished' ? score : undefined} />
+      <LocalLeaderboard entries={leaderboard} lastSavedEntryId={gameState === 'finished' ? lastSavedEntryId : undefined} />
     </main>
   )
 }
