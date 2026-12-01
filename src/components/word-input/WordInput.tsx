@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { wordSchema } from '../../forms/word.schema'
+import { Button } from '../index.ts'
 
 interface WordInputProps {
     onSubmitWord: (word: string) => Promise<void>;
@@ -43,8 +44,6 @@ const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) =>
         setWordInput('');
     }
 
-
-
     return (
     <form onSubmit={handleSubmit} className="word-form">
         <div className="word-input">
@@ -58,10 +57,9 @@ const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) =>
             {schemaError && <span className="word-error-text">{schemaError}</span>}
         </div>
 
-        {/*Este capaz lo podría cambiar por uno de los del tp2 que ya hicimos*/}
-        <button type="submit" disabled={!canSubmit}>
+        <Button variant="primary" size="small" type="submit" disabled={!canSubmit}>
             Enviar
-        </button>
+        </Button>
     </form>
     )
 }
