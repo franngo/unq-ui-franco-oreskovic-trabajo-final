@@ -1,13 +1,13 @@
 .word-form {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
 }
 
 .word-form__row {
   display: flex;
   align-items: stretch;
-  gap: 8px;
+  gap: 14px;
 }
 
 .word-input {
