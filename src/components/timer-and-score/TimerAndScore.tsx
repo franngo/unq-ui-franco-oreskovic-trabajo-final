@@ -7,10 +7,11 @@ interface TimerAndScoreProps {
 }
 
 const TimerAndScore = ({ timeLeft, score, amountOfWords } : TimerAndScoreProps) => {
+    const isTimeUp = timeLeft === 0;
 
     return (
         <section className="timer-score" aria-label="Tiempo y puntaje">
-            <div className="stat-card">
+            <div className={isTimeUp ? 'stat-card is-expired' : 'stat-card'}>
                 <span className="stat-label">Tiempo</span>
                 <strong className="stat-value">{timeLeft}s</strong>
             </div>

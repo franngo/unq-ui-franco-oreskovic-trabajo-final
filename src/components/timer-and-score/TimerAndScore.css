@@ -59,3 +59,13 @@
     font-size: 1.35rem;
   }
 }
+
+.stat-card.is-expired {
+  background-color: #fff5f5;
+  border-color: #f5c2c7;
+}
+
+.stat-card.is-expired .stat-label,
+.stat-card.is-expired .stat-value {
+  color: #9e1c1c;
+}
