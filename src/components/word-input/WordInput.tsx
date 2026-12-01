@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { wordSchema } from '../../forms/word.schema'
 import { Button } from '../index.ts'
+import './WordInput.css'
 
 interface WordInputProps {
     onSubmitWord: (word: string) => Promise<void>;
@@ -46,20 +47,22 @@ const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) =>
 
     return (
     <form onSubmit={handleSubmit} className="word-form">
-        <div className="word-input">
-            <input disabled={!canSubmit}
-                ref={inputRef}
-                type="text"
-                placeholder="Escribí una palabra"
-                value={wordInput}
-                onChange={(e) => setWordInput(e.target.value)}
-            />
-            {schemaError && <span className="word-error-text">{schemaError}</span>}
-        </div>
+        <div className="word-form__row">
+            <div className="word-input">
+                <input disabled={!canSubmit}
+                    ref={inputRef}
+                    type="text"
+                    placeholder="Escribí una palabra"
+                    value={wordInput}
+                    onChange={(e) => setWordInput(e.target.value)}
+                />
+                {schemaError && <span className="word-error-text">{schemaError}</span>}
+            </div>
 
-        <Button variant="primary" size="small" type="submit" disabled={!canSubmit}>
-            Enviar
-        </Button>
+            <Button variant="primary" size="small" type="submit" disabled={!canSubmit}>
+                Enviar
+            </Button>
+        </div>
     </form>
     )
 }
