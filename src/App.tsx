@@ -7,6 +7,7 @@ import { useTimer } from './hooks/useTimer.ts';
 import { saveScoreToLeaderboard, getLeaderboard } from './services/leaderboard.service.ts'
 import type { LeaderboardEntry } from './services/leaderboard.service.ts';
 import './App.css';
+import { Button } from './components/index.ts'
 
 const App = () => {
   const [gameState, setGameState] = useState<GameState>('idle'); //Si gameState === 'playing', eso significa que el timer está corriendo.
@@ -55,7 +56,6 @@ const App = () => {
   const handleSubmitWord = async (palabra: string) => {
     setGameState('validating'); //se para el timer
     try {
-      /* NO OLVIDAR DESCOMENTAR ESTO
       //Hacemos uso de la función del service, la cual se comunica con la API
       const response = await validateWord(palabra);
       
@@ -65,7 +65,6 @@ const App = () => {
         setError('La palabra no existe.');
         return;
       }
-        */
 
       //Normalizamos la palabra para tenerla sin espacios al principio o final y en minúsculas, que es como van a estar todas las palabras en words.
       const normalizedWord = palabra.trim().toLowerCase();
@@ -112,12 +111,18 @@ const App = () => {
       {error && <p className="game-error" role="alert">Error: {error}</p>}
 
       {gameState === 'idle' && (
+        /*
         <button type="button" onClick={handleStartGame}>
           Empezar a jugar
         </button>
+        */
+        <Button variant="primary" size="small" type="button" onClick={handleStartGame}>
+            Empezar a jugar
+        </Button>
       )}
 
       {(gameState === 'playing' || gameState === 'validating') && (
+        /*
         <button
           type="button"
           onClick={handleStartGame}
@@ -125,12 +130,21 @@ const App = () => {
         >
           Reiniciar
         </button>
+        */
+        <Button variant="primary" size="small" type="button" onClick={handleStartGame} disabled={gameState === 'validating'}>
+            Reiniciar
+        </Button>
       )}
 
       {gameState === 'finished' && (
+        /*
         <button type="button" onClick={handleStartGame}>
           Jugar de nuevo
         </button>
+        */
+        <Button variant="primary" size="small" type="button" onClick={handleStartGame}>
+            Jugar de nuevo
+        </Button>
       )}
 
       <LocalLeaderboard entries={leaderboard} lastScore={gameState === 'finished' ? score : undefined} />
