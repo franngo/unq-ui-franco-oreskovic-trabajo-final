@@ -6,10 +6,11 @@ import './WordInput.css'
 interface WordInputProps {
     onSubmitWord: (word: string) => Promise<void>;
     canSubmit: boolean;
-    focusSignal: number
+    focusSignal: number;
+    resetSchemaErrorSignal: number;
 }
 
-const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) => {
+const WordInput = ({ onSubmitWord, canSubmit, focusSignal, resetSchemaErrorSignal } : WordInputProps) => {
     const [wordInput, setWordInput] = useState<string>('');
     const [schemaError, setSchemaError] = useState<string>('');
     const inputRef = useRef<HTMLInputElement | null>(null);
@@ -27,6 +28,10 @@ const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) =>
             inputRef.current?.focus();
         }
     }, [focusSignal, canSubmit]);
+
+    useEffect(() => {
+        setSchemaError('');
+    }, [resetSchemaErrorSignal])
 
     const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();

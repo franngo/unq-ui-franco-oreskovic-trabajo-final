@@ -19,6 +19,7 @@ const App = () => {
   );
   const latestScoreRef = useRef<number>(0);
   const [gameStartCount, setGameStartCount] = useState<number>(0);
+  const [gameEndCount, setGameEndCount] = useState<number>(0);
   const [lastSavedEntryId, setLastSavedEntryId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -28,6 +29,7 @@ const App = () => {
   const handleFinishGame = useCallback(() => {
     setGameState('finished');
     setError('');
+    setGameEndCount((prev) => prev + 1);
 
     //Actualización del leaderboard con el score obtenido
     const finalScore = latestScoreRef.current;
@@ -119,42 +121,23 @@ const App = () => {
 
       <PlayerWords words={words}/>
 
-      <WordInput onSubmitWord={handleSubmitWord} canSubmit={gameState==='playing'} focusSignal={gameStartCount}/>
+      <WordInput onSubmitWord={handleSubmitWord} canSubmit={gameState==='playing'} focusSignal={gameStartCount} resetSchemaErrorSignal={gameEndCount}/>
 
       {error && <p className="game-error" role="alert">Error: {error}</p>}
 
       {gameState === 'idle' && (
-        /*
-        <button type="button" onClick={handleStartGame}>
-          Empezar a jugar
-        </button>
-        */
         <Button variant="primary" size="small" type="button" onClick={handleStartGame}>
             Empezar a jugar
         </Button>
       )}
 
       {(gameState === 'playing' || gameState === 'validating') && (
-        /*
-        <button
-          type="button"
-          onClick={handleStartGame}
-          disabled={gameState === 'validating'}
-        >
-          Reiniciar
-        </button>
-        */
         <Button variant="primary" size="small" type="button" onClick={handleStartGame} disabled={gameState === 'validating'}>
             Reiniciar
         </Button>
       )}
 
       {gameState === 'finished' && (
-        /*
-        <button type="button" onClick={handleStartGame}>
-          Jugar de nuevo
-        </button>
-        */
         <Button variant="primary" size="small" type="button" onClick={handleStartGame}>
             Jugar de nuevo
         </Button>
