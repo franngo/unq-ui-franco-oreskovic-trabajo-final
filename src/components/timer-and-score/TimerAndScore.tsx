@@ -1,3 +1,5 @@
+import './TimerAndScore.css';
+
 interface TimerAndScoreProps {
     timeLeft: number,
     score: number,
@@ -7,10 +9,21 @@ interface TimerAndScoreProps {
 const TimerAndScore = ({ timeLeft, score, amountOfWords } : TimerAndScoreProps) => {
 
     return (
-        <section aria-label="Tiempo y puntaje">
-        <p>Tiempo: {timeLeft}s</p>
-        <p>Puntaje: {score}</p>
-        <p>Cantidad de palabras: {amountOfWords}</p>
+        <section className="timer-score" aria-label="Tiempo y puntaje">
+            <div className="stat-card">
+                <span className="stat-label">Tiempo</span>
+                <strong className="stat-value">{timeLeft}s</strong>
+            </div>
+
+            <div className="stat-card">
+                <span className="stat-label">Puntaje</span>
+                <strong className="stat-value">{score}</strong>
+            </div>
+
+            <div className="stat-card">
+                <span className="stat-label">Palabras</span>
+                <strong className="stat-value">{amountOfWords}</strong>
+            </div>
         </section>
     )
 }

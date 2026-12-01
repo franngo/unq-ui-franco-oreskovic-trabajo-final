@@ -55,6 +55,7 @@ const App = () => {
   const handleSubmitWord = async (palabra: string) => {
     setGameState('validating'); //se para el timer
     try {
+      /* NO OLVIDAR DESCOMENTAR ESTO
       //Hacemos uso de la función del service, la cual se comunica con la API
       const response = await validateWord(palabra);
       
@@ -64,6 +65,7 @@ const App = () => {
         setError('La palabra no existe.');
         return;
       }
+        */
 
       //Normalizamos la palabra para tenerla sin espacios al principio o final y en minúsculas, que es como van a estar todas las palabras en words.
       const normalizedWord = palabra.trim().toLowerCase();
@@ -99,6 +101,8 @@ const App = () => {
 
   return (
     <main className="app-layout">
+      <h1>Palabras Encadenadas</h1>
+
       <TimerAndScore timeLeft={timeLeft} score={score} amountOfWords={words.length}/>
 
       <PlayerWords words={words}/>
