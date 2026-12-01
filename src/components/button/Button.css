@@ -14,7 +14,7 @@
 	cursor: not-allowed;
 }
 
-/* Tamaños */
+/*Estilos correspondientes a tamaños*/
 .btn--small {
 	padding: 10px 14px;
 	font-size: 0.9rem;
@@ -34,7 +34,7 @@
 	width: 100%;
 }
 
-/* Variantes */
+/*Estilos correspondientes a variantes*/
 .btn--primary {
 	background-color: #3483fa;
 	color: #ffffff;

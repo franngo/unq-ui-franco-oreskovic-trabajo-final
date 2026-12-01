@@ -56,13 +56,18 @@ const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) =>
                     value={wordInput}
                     onChange={(e) => setWordInput(e.target.value)}
                 />
-                {schemaError && <span className="word-error-text">{schemaError}</span>}
             </div>
 
             <Button variant="primary" size="small" type="submit" disabled={!canSubmit}>
                 Enviar
             </Button>
         </div>
+
+        {schemaError && (
+            <span className="word-error-text" role="alert">
+                {schemaError}
+            </span>
+        )}
     </form>
     )
 }
