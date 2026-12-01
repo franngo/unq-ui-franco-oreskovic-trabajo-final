@@ -1,10 +1,12 @@
-interface WordInputProps {
+import './PlayerWords.css';
+
+interface PlayerWordsProps {
     words: string[];
 }
 
 const MAX_VISIBLE_WORDS = 4;
 
-const PlayerWords = ({ words } : WordInputProps) => {
+const PlayerWords = ({ words } : PlayerWordsProps) => {
     const visibleWords = words.slice(-MAX_VISIBLE_WORDS);
     const lastWord = visibleWords[visibleWords.length - 1];
     const nextLetter = lastWord ? lastWord.slice(-1).toUpperCase() : null;
@@ -20,8 +22,8 @@ const PlayerWords = ({ words } : WordInputProps) => {
                     const isLast = index === visibleWords.length - 1;
                     return (
                         <li
-                        key={`${word}`}
-                        className={isLast ? "player-words__item--latest" : "player-words__item"}
+                            key={`${word}`}
+                            className={isLast ? "player-words__item--latest" : "player-words__item"}
                         >
                         {word}
                         </li>
@@ -30,7 +32,7 @@ const PlayerWords = ({ words } : WordInputProps) => {
                 </ul>
                 {nextLetter && (
                     <p className="player-words__hint">
-                    Siguiente con: <strong>{nextLetter}</strong>
+                        Siguiente con: <strong>{nextLetter}</strong>
                     </p>
                 )}
                 </>
