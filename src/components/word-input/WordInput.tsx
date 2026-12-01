@@ -64,7 +64,7 @@ const WordInput = ({ onSubmitWord, canSubmit, focusSignal } : WordInputProps) =>
         </div>
 
         {schemaError && (
-            <span className="word-error-text" role="alert">
+            <span className="game-error" role="alert">
                 {schemaError}
             </span>
         )}
