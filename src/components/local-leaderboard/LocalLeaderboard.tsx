@@ -1,4 +1,5 @@
 import type { LeaderboardEntry } from '../../services/leaderboard.service.ts';
+import './LocalLeaderboard.css'
 
 interface LocalLeaderboardProps {
   entries: LeaderboardEntry[];
@@ -18,7 +19,7 @@ const LocalLeaderboard = ({entries, lastScore} : LocalLeaderboardProps) => {
             <li
               key={entry.id}
               className={
-                lastScore !== undefined && entry.score === lastScore //cuando agregue estilos, el último puntaje debería verse resaltado!!
+                lastScore !== undefined && entry.score === lastScore
                   ? 'leaderboard-item is-highlight'
                   : 'leaderboard-item'
               }
